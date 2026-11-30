@@ -21,8 +21,10 @@
         'sou': "I'm",
         'o': '',
         'Desenvolvedor de Software': 'Software Developer',
-        'Desenvolvedor de software, estagiário na ACSUN e estudante finalista de Informática de Sistemas no ISCIM, em Maputo. Crio aplicações web e sistemas em Java, do front-end à base de dados, com atenção à organização do código e à experiência do utilizador.':
-            'Software developer, intern at ACSUN and final-year Information Systems student at ISCIM in Maputo. I build web applications and Java systems, from front-end to database, with a focus on clean code and user experience.',
+        'Desenvolvedor de Software e finalista do curso de Informática de Sistemas no ISCIM, em Maputo. Especializado no desenvolvimento de aplicações web e sistemas de informação, com competências em tecnologias de front-end, back-end e bases de dados. Focado na criação de soluções tecnológicas eficientes, escaláveis e seguras, aplicando boas práticas de programação, arquitetura de software e atenção à experiência do utilizador.':
+            'Software developer and final-year Information Systems student at ISCIM in Maputo. I specialise in building web applications and information systems, with skills across front-end, back-end and database technologies. I focus on creating efficient, scalable and secure solutions, applying good programming practices, software architecture and attention to user experience.',
+        'Jorge Sumbane — página inicial': 'Jorge Sumbane — home',
+        'Detalhes do projeto': 'Project details',
         'Ver projetos': 'View projects',
         'Guardar CV (PDF)': 'Save CV (PDF)',
         'Informática de Sistemas': 'Information Systems',

@@ -6,8 +6,7 @@
  *  Depois de alterar este ficheiro, gere tudo de novo:
  *      node tools/cv/build-cv.mjs
  *
- *  Regra: só informação verdadeira e confirmada. Campos ainda por confirmar
- *  ficam vazios ou comentados e NÃO aparecem no CV publicado.
+ *  Regra: só informação verdadeira e confirmada.
  * ==========================================================
  */
 
@@ -18,6 +17,10 @@ export const person = {
     title: {
         pt: 'Desenvolvedor de Software',
         en: 'Software Developer'
+    },
+    tagline: {
+        pt: 'Finalista de Informática de Sistemas com foco em Desenvolvimento de Software',
+        en: 'Final-year Information Systems student focused on Software Development'
     },
     location: { pt: 'Maputo, Moçambique', en: 'Maputo, Mozambique' },
     email: 'jsumbane22@gmail.com',
@@ -30,66 +33,79 @@ export const person = {
 };
 
 export const summary = {
-    pt: 'Desenvolvedor de software em Maputo, atualmente estagiário na ACSUN e finalista da licenciatura em Informática de Sistemas no ISCIM. '
-      + 'Desenvolvo aplicações web completas em PHP 8 (puro e Laravel) com MySQL, JavaScript e Bootstrap, e aplicações desktop em Java. '
-      + 'Entre os meus projetos estão uma plataforma de faturação SaaS publicada online, um sistema de microcrédito com motor financeiro '
-      + 'e um marketplace agrícola, sempre com atenção à segurança, à organização do código e à experiência do utilizador. '
-      + 'Procuro integrar uma equipa de desenvolvimento, presencial ou remota.',
-    en: 'Software developer based in Maputo, currently an intern at ACSUN and a final-year Information Systems student at ISCIM. '
-      + 'I build complete web applications in PHP 8 (plain PHP and Laravel) with MySQL, JavaScript and Bootstrap, as well as desktop applications in Java. '
-      + 'My projects include a live SaaS invoicing platform, a microcredit system with a financial engine and an agricultural marketplace, '
-      + 'built with a focus on security, clean code and user experience. '
-      + 'I am looking to join a development team, on-site or remote.'
+    pt: 'Desenvolvedor de Software e finalista de Informática de Sistemas no ISCIM, em Maputo. '
+      + 'Desenvolvi aplicações web completas nas áreas de gestão, comércio, desporto e agricultura, com PHP, Laravel, MySQL, JavaScript e Java. '
+      + 'Valorizo a segurança, a qualidade do código e soluções simples de usar.',
+    en: 'Software developer and final-year Information Systems student at ISCIM, Maputo. '
+      + 'I have built complete web applications for management, commerce, sports and agriculture, using PHP, Laravel, MySQL, JavaScript and Java. '
+      + 'I value security, code quality and solutions that are easy to use.'
 };
 
-/*
- * EXPERIÊNCIA PROFISSIONAL
- * Estágio na ACSUN desde outubro de 2026 (desenvolvimento web, manutenção de sistemas).
- * Atualize "points" e "tech" quando as responsabilidades mudarem.
- * Campos opcionais: place, points, tech. Modelo completo:
- *
- *  {
- *      role: { pt: 'Cargo', en: 'Role' },
- *      company: 'Empresa ou organização',
- *      place: { pt: 'Maputo · Presencial', en: 'Maputo · On-site' },
- *      period: { pt: 'Jan 2025 – presente', en: 'Jan 2025 – present' },
- *      points: {
- *          pt: ['Desenvolvi ...', 'Implementei ...'],
- *          en: ['Developed ...', 'Implemented ...']
- *      },
- *      tech: 'PHP · MySQL'
- *  }
- */
-export const experience = [
-    {
-        role: { pt: 'Estagiário em Desenvolvimento Web', en: 'Web Development Intern' },
-        company: 'ACSUN',
-        period: { pt: 'out. 2026 – presente', en: 'Oct 2026 – present' },
-        points: {
-            pt: ['Manutenção de sistemas web.'],
-            en: ['Maintenance of web systems.']
-        },
-        tech: 'React · Node.js · PHP · JavaScript · HTML · CSS · Python · Bootstrap · MySQL'
-    }
-];
+/* Experiência profissional — vazia de propósito. */
+export const experience = [];
 
-/* Competências técnicas: só tecnologias usadas nos projetos ou declaradas no portfólio. */
+/* Atividades académicas. */
+export const academic = {
+    pt: [
+        'Desenvolvi aplicações web completas em PHP e MySQL nas disciplinas de programação.',
+        'Modelei bases de dados relacionais e implementei a lógica de negócio.',
+        'Apliquei segurança web, arquitetura em camadas e controlo de acesso por perfil.',
+        'Analisei requisitos e apresentei soluções técnicas em grupo, com Git.'
+    ],
+    en: [
+        'Built complete web applications in PHP and MySQL in programming courses.',
+        'Modelled relational databases and implemented business logic.',
+        'Applied web security, layered architecture and role-based access control.',
+        'Analysed requirements and presented technical solutions in groups, using Git.'
+    ]
+};
+
+/* Objetivo e disponibilidade. */
+export const objective = {
+    pt: 'Procuro uma oportunidade em desenvolvimento de software, web ou suporte técnico (presencial, híbrido ou remoto). '
+      + 'Disponibilidade imediata.',
+    en: 'Seeking an opportunity in software development, web development or technical support (on-site, hybrid or remote). '
+      + 'Available immediately.'
+};
+
+/* Interesses técnicos. */
+export const technicalInterests = {
+    pt: ['Desenvolvimento web', 'Arquitetura de software', 'Bases de dados relacionais',
+         'Segurança de aplicações', 'APIs e integração de sistemas', 'Boas práticas de código'],
+    en: ['Web development', 'Software architecture', 'Relational databases',
+         'Application security', 'APIs and systems integration', 'Clean code practices']
+};
+
+/* Competências técnicas — 6 grupos. */
 export const skills = [
     { group: { pt: 'Front-end', en: 'Front-end' }, items: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap 5', 'React'] },
     { group: { pt: 'Back-end', en: 'Back-end' }, items: ['PHP 8', 'Laravel', 'Node.js', 'Java', 'Spring Boot', 'Python'] },
-    { group: { pt: 'Bases de dados', en: 'Databases' }, items: ['MySQL / MariaDB', 'SQL', 'Firebase'] },
+    { group: { pt: 'Bases de dados', en: 'Databases' }, items: ['MySQL / MariaDB', 'SQL', 'Modelação relacional', 'Firebase'] },
     { group: { pt: 'Ferramentas', en: 'Tools' }, items: ['Git', 'GitHub', 'GitLab', 'VS Code', 'Composer', 'Maven', 'XAMPP'] },
     {
-        group: { pt: 'Engenharia de software', en: 'Software engineering' },
+        group: { pt: 'Arquitetura e engenharia', en: 'Architecture and engineering' },
         items: {
-            pt: ['Programação orientada a objetos', 'MVC e arquitetura em camadas', 'APIs JSON', 'Controlo de acesso por perfil',
-                 'Segurança web (CSRF, consultas preparadas)', 'Transações e idempotência', 'Testes automatizados (PHPUnit)'],
-            en: ['Object-oriented programming', 'MVC and layered architecture', 'JSON APIs', 'Role-based access control',
-                 'Web security (CSRF, prepared statements)', 'Transactions and idempotency', 'Automated testing (PHPUnit)']
+            pt: ['Programação orientada a objetos', 'MVC e arquitetura em camadas', 'APIs JSON',
+                 'Controlo de acesso por perfil', 'Transações e idempotência'],
+            en: ['Object-oriented programming', 'MVC and layered architecture', 'JSON APIs',
+                 'Role-based access control', 'Transactions and idempotency']
+        }
+    },
+    {
+        group: { pt: 'Segurança e qualidade', en: 'Security and quality' },
+        items: {
+            pt: ['CSRF', 'Consultas preparadas', 'Hash de palavras-passe',
+                 'Cookies HttpOnly / SameSite', 'Validação de entradas', 'Testes automatizados (PHPUnit)'],
+            en: ['CSRF', 'Prepared statements', 'Password hashing',
+                 'HttpOnly / SameSite cookies', 'Input validation', 'Automated testing (PHPUnit)']
         }
     }
 ];
 
+/* Projetos — vazio de propósito. */
+export const projects = [];
+
+/* Mantido por compatibilidade. */
 const STATUS = {
     online: { pt: 'Online', en: 'Live' },
     done: { pt: 'Concluído', en: 'Completed' },
@@ -97,144 +113,22 @@ const STATUS = {
 };
 export { STATUS };
 
-/*
- * Projetos. "pdf: true" = aparece na versão PDF para recrutamento (os mais relevantes);
- * os restantes aparecem no PDF numa linha "Outros projetos" e completos na versão web.
- */
-export const projects = [
-    {
-        key: 'sumbanepay', name: 'Sumbane Pay', status: 'online', pdf: true,
-        desc: {
-            pt: 'Plataforma SaaS de faturação e gestão de vendas para pequenos negócios em Moçambique, publicada online.',
-            en: 'SaaS invoicing and sales management platform for small businesses in Mozambique, live online.'
-        },
-        points: {
-            pt: [
-                'Desenvolvi o back-end em PHP 8 (controladores, modelos, middleware e API JSON) a partir de uma primeira versão só de front-end.',
-                'Implementei o modelo multi-empresa: um middleware isola os dados de cada empresa, com planos e limites de utilização.',
-                'Apliquei proteção CSRF, consultas preparadas (PDO), limite de tentativas de login e auditoria; faturas em PDF com jsPDF.'
-            ],
-            en: [
-                'Built the PHP 8 back-end (controllers, models, middleware and a JSON API), evolving it from a front-end-only first version.',
-                'Implemented the multi-tenant model: a middleware isolates the data of each company, with plans and usage limits.',
-                'Applied CSRF protection, prepared statements (PDO), login attempt limits and audit logging; PDF invoices with jsPDF.'
-            ]
-        },
-        tech: 'PHP 8 · MySQL · JavaScript · Bootstrap 5 · Chart.js · jsPDF',
-        demo: 'https://sumbanepay.freehosting.dev/',
-        repo: 'https://github.com/jorgeSumbane22/SumbanePay'
-    },
-    {
-        key: 'sumbanecredit', name: 'SumbaneCredit', status: 'ongoing', pdf: true,
-        desc: {
-            pt: 'Sistema de gestão de microcrédito com website institucional, portal do cliente e painel administrativo.',
-            en: 'Microcredit management system with an institutional website, client portal and admin panel.'
-        },
-        points: {
-            pt: [
-                'Desenvolvi um motor financeiro com aritmética decimal (bcmath e DECIMAL) para prestações, juros, encargos e penalizações.',
-                'Garanti a integridade dos pagamentos com transações, bloqueio de linhas, índices únicos, chaves de idempotência e reconciliação diária.',
-                'Implementei 7 perfis de acesso com separação de funções, documentos PDF/Excel, notificações em fila e testes com PHPUnit.'
-            ],
-            en: [
-                'Built a financial engine with decimal arithmetic (bcmath and DECIMAL) for instalments, interest, fees and penalties.',
-                'Ensured payment integrity with transactions, row locking, unique indexes, idempotency keys and daily reconciliation.',
-                'Implemented 7 access roles with segregation of duties, PDF/Excel documents, queued notifications and PHPUnit tests.'
-            ]
-        },
-        tech: 'Laravel 12 · PHP 8.2 · MySQL · Bootstrap 5 · Chart.js · PHPUnit',
-        repo: 'https://github.com/jorgeSumbane22/SumbaneCredit'
-    },
-    {
-        key: 'agromercado', name: 'AgroMercado', status: 'done', pdf: true,
-        desc: {
-            pt: 'Marketplace agrícola que liga agricultores e compradores em Moçambique.',
-            en: 'Agricultural marketplace connecting farmers and buyers in Mozambique.'
-        },
-        points: {
-            pt: [
-                'Implementei pesquisa com filtros, carrinho com Fetch API e checkout transacional que valida e reduz o stock.',
-                'Criei áreas separadas para agricultor, comprador e SuperAdmin, com verificação de agricultores e auditoria.',
-                'Apliquei consultas preparadas, tokens CSRF, cookies HttpOnly/SameSite e upload seguro de imagens.'
-            ],
-            en: [
-                'Implemented filtered search, a Fetch API cart and a transactional checkout that validates and reduces stock.',
-                'Built separate areas for farmers, buyers and the SuperAdmin, with farmer verification and auditing.',
-                'Applied prepared statements, CSRF tokens, HttpOnly/SameSite cookies and secure image uploads.'
-            ]
-        },
-        tech: 'PHP 8 · MySQL · PDO · JavaScript · Bootstrap 5 · Chart.js',
-        repo: 'https://github.com/jorgeSumbane22/AgroMercado'
-    },
-    {
-        key: 'courtiq', name: 'CourtIQ MZ', status: 'ongoing', pdf: true,
-        desc: {
-            pt: 'Plataforma de gestão de basquetebol em que vários clubes usam o mesmo sistema de forma independente.',
-            en: 'Basketball management platform where several clubs use the same system independently.'
-        },
-        points: {
-            pt: [
-                'Desenvolvi uma arquitetura modular em PHP com os dados separados por clube numa única instalação.',
-                'Implementei cinco perfis de acesso (SuperAdmin, administrador do clube, treinador, jogador e adepto), sessões e registo de atividades.',
-                'Desenvolvi a gestão de jogos, treinos e estatísticas, e um portal público em português e inglês.'
-            ],
-            en: [
-                'Built a modular PHP architecture with data kept separate per club in a single installation.',
-                'Implemented five access roles (SuperAdmin, club admin, coach, player and fan), session management and activity logging.',
-                'Built game, training and statistics management, plus a public portal in Portuguese and English.'
-            ]
-        },
-        tech: 'PHP · MySQL · PDO · JavaScript · HTML5 · CSS3',
-        repo: 'https://github.com/jorgeSumbane22/CourtIQ-MZ'
-    },
-    {
-        key: 'rh', name: 'RH-Sistema', status: 'ongoing', pdf: false,
-        desc: {
-            pt: 'Sistema de gestão de Recursos Humanos com seis perfis de acesso.',
-            en: 'Human Resources management system with six access roles.'
-        },
-        short: { pt: 'gestão de RH em PHP e MySQL', en: 'HR management in PHP and MySQL' },
-        points: {
-            pt: [
-                'Funcionários, departamentos, férias, presenças, folha de pagamento, recrutamento e avaliação de desempenho.',
-                'Arquitetura modular em PHP orientado a objetos, permissões por perfil, auditoria e documentos PDF com Dompdf.'
-            ],
-            en: [
-                'Employees, departments, leave, attendance, payroll, recruitment and performance reviews.',
-                'Modular object-oriented PHP architecture, role-based permissions, auditing and PDF documents with Dompdf.'
-            ]
-        },
-        tech: 'PHP · MySQL · JavaScript · Composer · Dompdf',
-        repo: 'https://github.com/jorgeSumbane22/Projeto-RH-Sistema'
-    },
-    {
-        key: 'smartcare', name: 'SmartCare', status: 'done', pdf: false,
-        desc: {
-            pt: 'Sistema desktop de triagem hospitalar baseado no Protocolo de Manchester.',
-            en: 'Desktop hospital triage system based on the Manchester Triage System.'
-        },
-        short: { pt: 'triagem hospitalar em Java', en: 'hospital triage in Java' },
-        points: {
-            pt: [
-                'Classificação automática da prioridade e fila de atendimento ordenada por urgência.',
-                'Persistência com Hibernate/JPA e padrão DAO, interface Swing com FlatLaf, gráficos e testes com JUnit.'
-            ],
-            en: [
-                'Automatic priority classification and a waiting queue ordered by urgency.',
-                'Persistence with Hibernate/JPA and the DAO pattern, Swing UI with FlatLaf, charts and JUnit tests.'
-            ]
-        },
-        tech: 'Java · Hibernate/JPA · MySQL · Swing · Maven · JUnit',
-        repo: 'https://github.com/jorgeSumbane22/SmartCare-Triagem'
-    }
-];
-
 export const education = [
     {
         degree: { pt: 'Licenciatura em Informática de Sistemas', en: "Bachelor's degree in Information Systems" },
         school: 'Instituto Superior de Comunicação e Imagem de Moçambique (ISCIM)',
         place: 'Maputo',
-        period: { pt: '2022 – presente · conclusão prevista em 2026', en: '2022 – present · expected graduation 2026' },
+        period: { pt: '2022 – 2026 · conclusão prevista em 2026', en: '2022 – 2026 · expected graduation 2026' },
+        points: {
+            pt: [
+                'Engenharia de software, análise de sistemas, bases de dados, redes e gestão de projetos.',
+                'Programação orientada a objetos, algoritmos e estruturas de dados.'
+            ],
+            en: [
+                'Software engineering, systems analysis, databases, networks and project management.',
+                'Object-oriented programming, algorithms and data structures.'
+            ]
+        },
         pdf: true
     },
     {
@@ -246,12 +140,9 @@ export const education = [
     }
 ];
 
-/*
- * Cursos. Os da RL System têm certificado (imagem em assets/img/certificados/);
- * os restantes foram concluídos em autoformação (YouTube), sem certificado.
- */
 const RL = 'RL System Treinamentos (online)';
-const SELF = { pt: 'Autoformação (YouTube) · sem certificado', en: 'Self-study (YouTube) · no certificate' };
+const SELF = { pt: 'Autoformação (YouTube)', en: 'Self-study (YouTube)' };
+
 export const courses = [
     {
         name: { pt: 'Java Básico', en: 'Java Fundamentals' },
@@ -270,28 +161,60 @@ export const courses = [
     { name: { pt: 'MySQL', en: 'MySQL' }, topic: { pt: 'modelação e consultas SQL', en: 'data modelling and SQL queries' }, issuer: SELF }
 ];
 
+/* Formação autodidata. */
+export const selfLearning = {
+    pt: [
+        { name: 'Laravel', detail: 'rotas, Eloquent e middlewares' },
+        { name: 'React', detail: 'componentes, estado e APIs' },
+        { name: 'Java + Spring Boot', detail: 'APIs REST' },
+        { name: 'Git', detail: 'branches e pull requests' },
+        { name: 'Segurança web', detail: 'CSRF, XSS e SQL injection' }
+    ],
+    en: [
+        { name: 'Laravel', detail: 'routing, Eloquent and middleware' },
+        { name: 'React', detail: 'components, state and APIs' },
+        { name: 'Java + Spring Boot', detail: 'REST APIs' },
+        { name: 'Git', detail: 'branches and pull requests' },
+        { name: 'Web security', detail: 'CSRF, XSS and SQL injection' }
+    ]
+};
+
 export const languages = [
-    { name: { pt: 'Português', en: 'Portuguese' }, level: { pt: 'Excelente', en: 'Excellent' } },
-    { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'Intermédio', en: 'Intermediate' } }
+    { name: { pt: 'Português', en: 'Portuguese' }, level: { pt: 'Língua materna', en: 'Native' } },
+    { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'Intermédio', en: 'Intermediate' } },
+    { name: { pt: 'Xichangana', en: 'Xichangana' }, level: { pt: 'Oral', en: 'Spoken' } }
 ];
 
 export const softSkills = {
-    pt: ['Resolução de problemas', 'Trabalho em equipa', 'Comunicação', 'Organização', 'Aprendizagem contínua', 'Gestão de tempo'],
-    en: ['Problem solving', 'Teamwork', 'Communication', 'Organisation', 'Continuous learning', 'Time management']
+    pt: ['Resolução de problemas', 'Trabalho em equipa', 'Comunicação', 'Organização',
+         'Aprendizagem contínua', 'Proatividade'],
+    en: ['Problem solving', 'Teamwork', 'Communication', 'Organisation',
+         'Continuous learning', 'Proactivity']
 };
 
-/* Textos fixos da interface e títulos das secções */
+export const references = {
+    pt: 'Lourenço Duzenta Sumbane — Encarregado de educação · +258 82 422 2320',
+    en: 'Lourenço Duzenta Sumbane — Parent / Guardian · +258 82 422 2320'
+};
 export const labels = {
     pt: {
-        summary: 'Resumo profissional', experience: 'Experiência profissional', skills: 'Competências técnicas',
-        projects: 'Projetos', otherProjects: 'Outros projetos', education: 'Formação académica', courses: 'Cursos complementares',
-        languages: 'Idiomas', softSkills: 'Competências pessoais', tech: 'Tecnologias', contributions: 'Contribuições principais',
-        demo: 'Demonstração', code: 'Código', contact: 'Contacto', portfolio: 'Portfólio', viewCert: 'Ver certificado'
+        summary: 'Perfil profissional', academic: 'Atividades académicas', objective: 'Objetivo e disponibilidade',
+        interests: 'Interesses técnicos', experience: 'Experiência profissional', skills: 'Competências técnicas',
+        projects: 'Projetos', otherProjects: 'Outros projetos', education: 'Formação académica',
+        courses: 'Cursos complementares', selfLearning: 'Formação autodidata',
+        languages: 'Idiomas', softSkills: 'Competências pessoais', references: 'Referências',
+        tech: 'Tecnologias', contributions: 'Contribuições principais', demo: 'Demonstração', code: 'Código',
+        contact: 'Contacto', portfolio: 'Portfólio (projetos)', portfolioCta: 'Ver portfólio de projetos',
+        viewCert: 'Certificado'
     },
     en: {
-        summary: 'Professional summary', experience: 'Professional experience', skills: 'Technical skills',
-        projects: 'Projects', otherProjects: 'Other projects', education: 'Education', courses: 'Additional courses',
-        languages: 'Languages', softSkills: 'Soft skills', tech: 'Technologies', contributions: 'Key contributions',
-        demo: 'Live demo', code: 'Code', contact: 'Contact', portfolio: 'Portfolio', viewCert: 'View certificate'
+        summary: 'Professional profile', academic: 'Academic activities', objective: 'Objective and availability',
+        interests: 'Technical interests', experience: 'Professional experience', skills: 'Technical skills',
+        projects: 'Projects', otherProjects: 'Other projects', education: 'Education',
+        courses: 'Additional courses', selfLearning: 'Self-directed learning',
+        languages: 'Languages', softSkills: 'Soft skills', references: 'References',
+        tech: 'Technologies', contributions: 'Key contributions', demo: 'Live demo', code: 'Code',
+        contact: 'Contact', portfolio: 'Portfolio (projects)', portfolioCta: 'View project portfolio',
+        viewCert: 'Certificate'
     }
 };

@@ -4,7 +4,7 @@
    A impressão é sempre em fundo branco.
    ========================================================== */
 
-/* Só a versão da língua ativa é mostrada (sem JavaScript fica o português) */
+/* Só a versão da língua ativa é mostrada */
 html[lang="en"] .cv-doc[data-cv-lang="pt"],
 html:not([lang="en"]) .cv-doc[data-cv-lang="en"] { display: none; }
 
@@ -65,11 +65,18 @@ html:not([lang="en"]) .cv-doc[data-cv-lang="en"] { display: none; }
 }
 .cv-name { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; }
 .cv-role {
-    margin: 4px 0 16px;
+    margin: 4px 0 8px;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.08rem;
     color: var(--primary-text);
+}
+.cv-tagline {
+    margin: 0 0 14px;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--primary-text);
+    line-height: 1.4;
 }
 .cv-contacts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; }
 .cv-contacts a, .cv-contact-static {
@@ -103,12 +110,13 @@ html:not([lang="en"]) .cv-doc[data-cv-lang="en"] { display: none; }
 
 .cv-summary { color: var(--text-2); font-size: 1rem; line-height: 1.7; }
 
-/* Projetos */
-.cv-project { padding: 18px 0; border-top: 1px solid var(--border); }
-.cv-project:first-of-type { border-top: 0; padding-top: 0; }
-.cv-project-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.cv-project-head h3 { font-size: 1.12rem; }
-.cv-project-desc { margin-top: 4px; color: var(--text-2); }
+/* Itens (formação) */
+.cv-item + .cv-item { margin-top: 16px; }
+.cv-item h3 { font-size: 1.02rem; }
+.cv-meta { color: var(--text-2); font-size: .92rem; margin-top: 2px; }
+.cv-period { color: var(--primary-text); font-weight: 600; font-size: .85rem; }
+
+/* Listas com marcador */
 .cv-points { margin: 10px 0 0; display: grid; gap: 6px; }
 .cv-points li {
     position: relative;
@@ -128,15 +136,7 @@ html:not([lang="en"]) .cv-doc[data-cv-lang="en"] { display: none; }
     background: var(--gradient);
     rotate: 45deg;
 }
-.cv-tech { margin-top: 10px; font-size: .86rem; color: var(--text-3); }
-.cv-tech strong { color: var(--text-2); font-weight: 600; }
-.cv-project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-
-/* Formação e itens */
-.cv-item + .cv-item { margin-top: 16px; }
-.cv-item h3 { font-size: 1.02rem; }
-.cv-meta { color: var(--text-2); font-size: .92rem; margin-top: 2px; }
-.cv-period { color: var(--primary-text); font-weight: 600; font-size: .85rem; }
+.cv-points-standalone { margin-top: 0; }
 
 /* Coluna lateral */
 .cv-skill-group + .cv-skill-group { margin-top: 16px; }
@@ -151,10 +151,72 @@ html:not([lang="en"]) .cv-doc[data-cv-lang="en"] { display: none; }
     color: var(--text-2);
 }
 .cv-chips-soft li { background: var(--primary-soft); border-color: transparent; color: var(--primary-text); }
+
+/* Listas (cursos, formação autodidata) */
 .cv-list { display: grid; gap: 10px; }
 .cv-list li { display: grid; font-size: .9rem; }
 .cv-list strong { font-weight: 600; color: var(--text); }
 .cv-list span { font-size: .84rem; color: var(--text-3); }
+
+/* Idiomas */
+.cv-list-inline { display: grid; gap: 8px; }
+.cv-list-inline li {
+    display: grid;
+    grid-template-columns: minmax(0, auto) 1fr;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: .9rem;
+}
+.cv-list-inline strong { font-weight: 600; color: var(--text); }
+.cv-list-inline span { font-size: .84rem; color: var(--text-3); text-align: right; }
+
+/* Referências */
+.cv-references {
+    margin: 0;
+    font-size: .88rem;
+    font-style: italic;
+    color: var(--text-3);
+}
+
+/* Botão "Ver portfólio" no fim */
+.cv-portfolio-cta {
+    display: flex;
+    justify-content: center;
+    padding: 0 40px 40px;
+}
+
+/* Link para certificado */
+.cv-list .cv-cert {
+    justify-self: start;
+    margin-top: 2px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--primary-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Toast ---------- */
+.cv-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 300;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: .9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    translate: -50% 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s var(--ease), translate .45s var(--ease-out);
+}
+.cv-toast.is-visible { opacity: 1; translate: -50% 0; }
+.cv-toast:empty { display: none; }
 
 /* ---------- Ecrãs menores ---------- */
 @media (max-width: 860px) {
@@ -167,9 +229,9 @@ html:not([lang="en"]) .cv-doc[data-cv-lang="en"] { display: none; }
     .cv-hero { grid-template-columns: 1fr; gap: 16px; padding: 26px 18px; }
     .cv-photo { width: 96px; height: 96px; border-radius: 18px; }
     .cv-main, .cv-side { padding: 24px 18px 28px; }
+    .cv-portfolio-cta { padding: 0 18px 28px; }
     .cv-contacts { flex-direction: column; gap: 8px; }
     .cv-toolbar-inner { padding: 8px 12px; }
-    /* só ícones no telemóvel; o texto continua disponível para leitores de ecrã */
     .cv-back span, .cv-toolbar-actions .btn span {
         position: absolute;
         width: 1px;
@@ -181,26 +243,49 @@ html:not([lang="en"]) .cv-doc[data-cv-lang="en"] { display: none; }
     .cv-toolbar-actions .btn { padding: 0 12px; height: 40px; }
 }
 
-/* ---------- Impressão: sempre fundo branco, sem botões ---------- */
+/* ---------- Impressão ---------- */
 @media print {
     @page { size: A4; margin: 12mm 12mm 14mm; }
     html { font-size: 10.5px; }
     body.cv-page, .cv-doc, .cv-hero, .cv-side { background: #fff !important; }
-    .cv-toolbar, .skip-link, .cv-project-links { display: none !important; }
+    .cv-toolbar, .skip-link, .cv-portfolio-cta, .cv-toast { display: none !important; }
     .cv-wrap { margin: 0; padding: 0; max-width: none; }
     .cv-doc { border: 0; border-radius: 0; box-shadow: none !important; animation: none !important; }
     .cv-hero { padding: 0 0 14px; border-bottom: 2px solid #1e3a8a; }
-    .cv-grid { grid-template-columns: minmax(0, 1fr) 210px; }
+    /* Uma só página A4: colunas equilibradas e listas compactas.
+       A escala final (zoom) é calculada por tools/cv/build-cv.mjs. */
+    .cv-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
     .cv-main { padding: 14px 18px 0 0; }
     .cv-side { padding: 14px 0 0 16px; border-left: 1px solid #e5e7eb; }
-    .cv-contacts a, .cv-contact-static, .cv-summary, .cv-project-desc, .cv-points li, .cv-meta, .cv-tech { color: #1f2937 !important; }
-    .cv-name, .cv-project-head h3, .cv-item h3 { color: #111827 !important; }
-    .cv-role, .cv-section > h2, .cv-contacts .icon { color: #1e3a8a !important; }
+    .cv-chips { display: block; }
+    .cv-chips li {
+        display: inline; padding: 0; border: 0 !important; border-radius: 0;
+        background: none !important; font-size: .9rem;
+    }
+    .cv-chips li:not(:last-child)::after { content: ", "; }
+    .cv-chips-soft li:not(:last-child)::after { content: " · "; }
+    .cv-skill-group + .cv-skill-group { margin-top: 4px; }
+    .cv-skill-group h3 { display: inline; font-size: .9rem; }
+    .cv-skill-group h3::after { content: ": "; }
+    .cv-skill-group .cv-chips { display: inline; }
+    .cv-list { gap: 4px; }
+    /* cada curso numa linha corrida: "Nome — tema · escola · Certificado" */
+    .cv-list li { display: block; }
+    .cv-list li > * { display: inline; }
+    .cv-list li > span:first-of-type::before { content: " — "; }
+    .cv-list li > span + span::before,
+    .cv-list li > .cv-cert::before { content: " · "; }
+    .cv-list-inline { gap: 3px; }
+    /* "Certificado" impresso como texto normal, sem aspeto de link */
+    .cv-list .cv-cert { margin-top: 0; color: #1f2937 !important; text-decoration: none; font-weight: 400; }
+    .cv-contacts a, .cv-contact-static, .cv-summary, .cv-points li,
+    .cv-meta, .cv-list span, .cv-list-inline span, .cv-references { color: #1f2937 !important; }
+    .cv-name, .cv-item h3 { color: #111827 !important; }
+    .cv-role, .cv-tagline, .cv-section > h2, .cv-contacts .icon,
+    .cv-period { color: #1e3a8a !important; }
     .cv-chips li { background: #fff !important; border-color: #d1d5db !important; color: #1f2937 !important; }
-    .cv-project, .cv-item, .cv-skill-group { break-inside: avoid; }
+    .cv-item, .cv-skill-group { break-inside: avoid; }
     .cv-section > h2 { break-after: avoid; }
+    /* anula regras do style.css que escondem a fotografia na impressão */
+    .cv-photo { display: block !important; }
 }
-
-/* Link para o certificado de um curso */
-.cv-list .cv-cert { justify-self: start; margin-top: 2px; font-size: .82rem; font-weight: 600; color: var(--primary-text); text-decoration: underline; text-underline-offset: 3px; }
-@media print { .cv-list .cv-cert { color: #1e3a8a !important; } }

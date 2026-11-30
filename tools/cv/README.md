@@ -26,6 +26,10 @@ Não edite `cv.html` nem os PDFs à mão: são substituídos sempre que o gerado
 
 ## Notas
 
+- **Uma só página A4**: o gerador ajusta automaticamente a escala dos PDFs e da impressão do `cv.html`
+  para o CV ocupar exatamente uma página, preenchendo-a toda. Com mais conteúdo o texto fica menor;
+  se não couber nem a 70% (PDF) o gerador para com um erro — nesse caso, encurte o texto em `cv-data.mjs`.
+
 - **Experiência** (`experience`): o estágio na ACSUN ainda não tem data de início, área nem responsabilidades.
   Os campos `place`, `points` e `tech` são opcionais e só aparecem quando preenchidos.
 - **Cursos** (`courses`): com `cert` aparece o link "Ver certificado" (imagens em `assets/img/certificados/`);
