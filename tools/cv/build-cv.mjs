@@ -318,7 +318,9 @@ function atsHtml(lang) {
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "Inter", Arial, Helvetica, sans-serif; font-size: 9.4pt; line-height: 1.42; color: #1f2937; background: #fff; }
     a { color: #1d4ed8; text-decoration: none; white-space: nowrap; }
-    header { padding-bottom: 6pt; border-bottom: 1.6pt solid #1e3a8a; margin-bottom: 8pt; }
+    header { display: flex; align-items: center; gap: 12pt; padding-bottom: 6pt; border-bottom: 1.6pt solid #1e3a8a; margin-bottom: 8pt; }
+    .photo { flex: none; width: 24mm; height: 30mm; object-fit: cover; object-position: center top; border-radius: 2mm; }
+    .id { min-width: 0; }
     h1 { font-family: "Plus Jakarta Sans", Arial, sans-serif; font-size: 20pt; font-weight: 800; color: #111827; letter-spacing: -.2pt; line-height: 1.1; }
     .role { font-family: "Plus Jakarta Sans", Arial, sans-serif; font-size: 11pt; font-weight: 700; color: #1e3a8a; margin: 2pt 0 2pt; }
     .tagline { font-size: 9.2pt; font-weight: 600; color: #1e3a8a; margin: 0 0 4pt; }
@@ -347,11 +349,14 @@ function atsHtml(lang) {
 <body>
 <main id="cv">
     <header>
-        <h1>${esc(p.name)}</h1>
-        <p class="role">${esc(T(p.title, lang))}</p>
-        <p class="tagline">${esc(T(p.tagline, lang))}</p>
-        <p class="contact">${esc(contactLine1)}</p>
-        <p class="contact">${linkLine}</p>
+        <img class="photo" src="${pathToFileURL(join(ROOT, p.photo)).href}" alt="${esc(lang === 'en' ? `Photo of ${p.name}` : `Fotografia de ${p.name}`)}">
+        <div class="id">
+            <h1>${esc(p.name)}</h1>
+            <p class="role">${esc(T(p.title, lang))}</p>
+            <p class="tagline">${esc(T(p.tagline, lang))}</p>
+            <p class="contact">${esc(contactLine1)}</p>
+            <p class="contact">${linkLine}</p>
+        </div>
     </header>
 
     <section>

@@ -6,7 +6,7 @@ A partir dele são gerados:
 | Ficheiro | Para quê |
 |---|---|
 | `cv.html` | CV interativo do portfólio (fotografia, tema claro/escuro, PT/EN) |
-| `assets/cv/Jorge_Lourenco_Sumbane_CV_PT.pdf` | CV para recrutamento, em português (A4, preparado para ATS, sem fotografia) |
+| `assets/cv/Jorge_Lourenco_Sumbane_CV_PT.pdf` | CV para recrutamento, em português (A4, uma página, com fotografia) |
 | `assets/cv/Jorge_Lourenco_Sumbane_CV_EN.pdf` | O mesmo, em inglês |
 
 ## Atualizar
