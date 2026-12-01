@@ -226,6 +226,8 @@
         'Enviar mensagem': 'Send message',
         '“Transformar conhecimento em soluções digitais que fazem a diferença.”': '“Turning knowledge into digital solutions that make a difference.”',
         'Jorge Lourenço Sumbane · Maputo, Moçambique': 'Jorge Lourenço Sumbane · Maputo, Mozambique',
+        'Jorge Lourenço Sumbane · Bairro Mavalane-A, Maputo, Moçambique': 'Jorge Lourenço Sumbane · Mavalane-A, Maputo, Mozambique',
+        'Bairro Mavalane-A · Moçambique': 'Mavalane-A · Mozambique',
 
         /* --- Atributos (aria-label, placeholder, title, alt) --- */
         'Início': 'Home',
