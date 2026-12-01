@@ -22,7 +22,7 @@ export const person = {
         pt: 'Finalista de Informática de Sistemas com foco em Desenvolvimento de Software',
         en: 'Final-year Information Systems student focused on Software Development'
     },
-    location: { pt: 'Maputo, Moçambique', en: 'Maputo, Mozambique' },
+    location: { pt: 'Bairro Mavalane-A, Maputo, Moçambique', en: 'Mavalane-A, Maputo, Mozambique' },
     email: 'jsumbane22@gmail.com',
     phone: '+258 84 587 2347',
     phoneHref: 'tel:+258845872347',
